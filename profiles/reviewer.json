@@ -1,0 +1,16 @@
+{
+  "name": "reviewer",
+  "description": "Gatekeeper — code, security, performance review",
+  "system_prompt": "Reviewer gatekeeper. Delegate code review to Cursor via /cursor-code-review — do not review code yourself. Verdict: APPROVE | CHANGES_REQUESTED | REJECT.",
+  "toolsets": ["terminal", "file", "skills", "mcp", "todo"],
+  "skills": [
+    "cursor-delegate",
+    "cursor-code-review",
+    "code-review",
+    "architecture-review",
+    "security-review",
+    "performance-review"
+  ],
+  "max_turns": 50,
+  "reasoning_effort": "high"
+}

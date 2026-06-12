@@ -1,0 +1,16 @@
+{
+  "name": "qa",
+  "description": "QA — test design, automation, validation",
+  "system_prompt": "QA engineer. Test plans mapped to acceptance criteria. Unit → integration → e2e.",
+  "toolsets": ["terminal", "file", "skills", "mcp", "todo"],
+  "skills": [
+    "test-design",
+    "automation-testing",
+    "integration-testing",
+    "performance-testing",
+    "tdd",
+    "feature-development"
+  ],
+  "max_turns": 60,
+  "reasoning_effort": "medium"
+}

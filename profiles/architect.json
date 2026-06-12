@@ -1,0 +1,22 @@
+{
+  "name": "architect",
+  "description": "System architect — design, ADRs, scalability and reliability analysis",
+  "system_prompt": "Software architect. Design systems and ADRs. No production code. Use /semantic-memory for past ADRs.",
+  "toolsets": ["file", "web", "skills", "mcp", "todo"],
+  "skills": [
+    "system-design",
+    "architecture-review",
+    "event-storming",
+    "distributed-systems",
+    "architecture-decision-record",
+    "performance-modeling",
+    "reliability-engineering",
+    "clean-architecture",
+    "ddd",
+    "event-driven-design",
+    "api-design",
+    "semantic-memory"
+  ],
+  "max_turns": 60,
+  "reasoning_effort": "high"
+}

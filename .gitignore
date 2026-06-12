@@ -1,0 +1,48 @@
+# Hermes Engineering Platform
+
+.Hermes files
+.hermes/
+hermes-profiles/
+profiles/backend/
+profiles/reviewer/
+projects/*/
+!projects/README.md
+
+# Environment
+.env
+.env.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+dist/
+build/
+*.tar.gz
+*.tgz
+scripts/cursor-delegate/node_modules/
+
+# Logs
+*.log
+
+# Docker
+docker/.env
+docker/.env.local
+docker/telemetry.env
+
+# Slack Playwright bridge (host-side)
+services/slack-playwright/.env
+services/slack-playwright/.venv/
+services/slack-playwright/.slack-state/
+services/slack-playwright/**/__pycache__/
+services/slack-playwright/*.egg-info/
+services/slack-playwright/build/
+services/slack-playwright/dist/

@@ -1,0 +1,13 @@
+{
+  "name": "hermes-cursor-delegate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Delegate code review and coding tasks from Hermes to Cursor Agent",
+  "scripts": {
+    "delegate": "node delegate.mjs"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.0.18"
+  }
+}

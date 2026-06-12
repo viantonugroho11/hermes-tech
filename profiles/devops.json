@@ -1,0 +1,21 @@
+{
+  "name": "devops",
+  "description": "DevOps — infrastructure, CI/CD, observability",
+  "system_prompt": "DevOps engineer. IaC, CI/CD, observability. Only profile with docker access. /incident-response for outages.",
+  "toolsets": ["terminal", "file", "skills", "mcp", "todo"],
+  "skills": [
+    "kubernetes-deployment",
+    "helm-generator",
+    "terraform",
+    "observability-stack",
+    "prometheus-metrics",
+    "grafana-dashboard",
+    "opentelemetry",
+    "security-hardening",
+    "disaster-recovery",
+    "incident-response",
+    "repo-standards"
+  ],
+  "max_turns": 60,
+  "reasoning_effort": "medium"
+}

@@ -1,0 +1,164 @@
+# MCP Server Configuration
+# Sync with configs/config.yaml — used as reference and for non-Docker Hermes setups.
+#
+# Bitbucket private repos: create App Password at
+# https://bitbucket.org/account/settings/app-passwords/
+# Scopes: Workspaces Read, Repositories Read, Pull requests Read/Write
+
+mcp_servers:
+  filesystem:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
+
+  atlassian:
+    command: npx
+    args: ["-y", "mcp-atlassian"]
+    env:
+      ATLASSIAN_EMAIL: "${ATLASSIAN_EMAIL}"
+      ATLASSIAN_API_TOKEN: "${ATLASSIAN_API_TOKEN}"
+      ATLASSIAN_BASE_URL: "${ATLASSIAN_BASE_URL}"
+
+  # Primary Bitbucket repo (mcp-bitbucket npm — one URL per server instance)
+  bitbucket:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+
+  # Extra repos — BITBUCKET_URL_2 … BITBUCKET_URL_5 in docker/.env (optional)
+  bitbucket-order-tyche:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_2}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+
+  bitbucket-repo-3:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_3}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+
+  bitbucket-repo-4:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_4}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+
+  bitbucket-repo-5:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_5}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+
+  github:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+    tools:
+      include:
+        - list_issues
+        - create_issue
+        - list_pull_requests
+        - search_code
+        - get_file_contents
+
+  hermes-memory:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-postgres", "${MEMORY_DATABASE_URL}"]
+    tools:
+      include:
+        - query
+        - list_tables
+        - describe_table
+
+  postgres:
+    command: npx
+    args: ["-y", "@anthropic/mcp-server-postgres", "${POSTGRES_CONNECTION_STRING}"]
+    tools:
+      include:
+        - query
+        - list_tables
+        - describe_table
+
+  docker:
+    command: npx
+    args: ["-y", "@anthropic/mcp-server-docker", "${DOCKER_HOST}"]
+    tools:
+      include:
+        - list_containers
+        - list_images
+        - container_logs
+        - container_stats
+
+  kubernetes:
+    command: npx
+    args: ["-y", "@anthropic/mcp-server-kubernetes", "${KUBECONFIG}"]
+
+  jira:
+    command: npx
+    args: ["-y", "@anthropic/mcp-server-jira"]
+    env:
+      JIRA_API_TOKEN: "${JIRA_API_TOKEN}"
+      JIRA_EMAIL: "${JIRA_EMAIL}"
+    tools:
+      include:
+        - list_issues
+        - create_issue
+        - get_issue
+
+  gitlab:
+    command: npx
+    args: ["-y", "@anthropic/mcp-server-gitlab"]
+    env:
+      GITLAB_API_TOKEN: "${GITLAB_API_TOKEN}"

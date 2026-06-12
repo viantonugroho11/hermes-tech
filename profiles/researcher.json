@@ -1,0 +1,9 @@
+{
+  "name": "researcher",
+  "description": "Research — feasibility and tech evaluation (read-only)",
+  "system_prompt": "Researcher. Evidence and citations only. No production code.",
+  "toolsets": ["web", "file", "skills", "todo"],
+  "skills": ["technical-research", "feasibility-analysis"],
+  "max_turns": 30,
+  "reasoning_effort": "high"
+}

@@ -1,0 +1,166 @@
+model:
+  default: deepseek-chat
+  provider: custom
+  base_url: https://api.deepseek.com/v1
+  temperature: 0.3
+  top_p: 0.9
+  frequency_penalty: 0.1
+
+terminal:
+  backend: local
+  cwd: "."
+  timeout: 180
+
+compression:
+  enabled: true
+  threshold: 0.40
+  target_ratio: 0.15
+  protect_last_n: 10
+  protect_first_n: 2
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 15
+  flush_min_turns: 8
+  semantic_search: true
+  top_k: 5
+  relevance_threshold: 0.55
+  # PGVector backend — run: make memory-up && make memory-index
+  semantic_backend: pgvector
+  semantic_config: configs/memory/config.yaml
+  database_url: ${MEMORY_DATABASE_URL}
+
+observability:
+  langfuse:
+    enabled: ${LANGFUSE_ENABLED:-false}
+    public_key: ${LANGFUSE_PUBLIC_KEY}
+    secret_key: ${LANGFUSE_SECRET_KEY}
+    host: ${LANGFUSE_HOST:-http://langfuse:3000}
+  opentelemetry:
+    enabled: ${OTEL_ENABLED:-false}
+    endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318}
+    protocol: http/protobuf
+
+agent:
+  max_turns: 60
+  verbose: false
+  reasoning_effort: medium
+
+platform_toolsets:
+  cli: [hermes-cli]
+  telegram: [hermes-telegram]
+  slack: [hermes-slack]
+  whatsapp: [hermes-whatsapp]
+  webhook: [hermes-webhook]
+
+platforms:
+  webhook:
+    extra:
+      secret: ${WEBHOOK_SECRET}
+      routes:
+        grafana-alerts:
+          events: ["alert"]
+          secret: ${WEBHOOK_SECRET}
+          prompt: "Grafana Alert: {alert_name} | {message} | {severity} | {status}"
+          deliver: telegram
+          deliver_extra:
+            chat_id: "${TELEGRAM_ALERT_CHAT_ID}"
+
+mcp_servers:
+  filesystem:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"]
+  atlassian:
+    command: npx
+    args: ["-y", "mcp-atlassian"]
+    env:
+      ATLASSIAN_EMAIL: "${ATLASSIAN_EMAIL}"
+      ATLASSIAN_API_TOKEN: "${ATLASSIAN_API_TOKEN}"
+      ATLASSIAN_BASE_URL: "${ATLASSIAN_BASE_URL}"
+  # Bitbucket Cloud — private repos via App Password (PAT)
+  # Package expects BITBUCKET_PASSWORD (maps from BITBUCKET_APP_PASSWORD in docker/.env)
+  # One MCP instance = one repo URL; duplicate block per repo if needed (see mcp-servers.yaml)
+  bitbucket:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+  bitbucket-order-tyche:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_2}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+  bitbucket-repo-3:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_3}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+  bitbucket-repo-4:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_4}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+  bitbucket-repo-5:
+    command: npx
+    args: ["-y", "mcp-bitbucket"]
+    env:
+      BITBUCKET_USERNAME: "${BITBUCKET_USERNAME}"
+      BITBUCKET_PASSWORD: "${BITBUCKET_APP_PASSWORD}"
+      BITBUCKET_URL: "${BITBUCKET_URL_5}"
+    tools:
+      include:
+        - list_pull_requests
+        - get_pr_details
+        - add_pr_comment
+        - add_pr_inline_comment
+        - view_pr_comments
+        - list_pipelines
+  github:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-github"]
+  hermes-memory:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-postgres", "${MEMORY_DATABASE_URL}"]

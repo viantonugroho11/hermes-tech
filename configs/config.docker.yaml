@@ -1,0 +1,59 @@
+# Docker-optimized Hermes config — Telegram starts fast without blocking on MCP npx.
+# Full MCP config: configs/config.yaml (enable after pre-installing packages in image)
+
+model:
+  default: deepseek-chat
+  provider: custom
+  base_url: https://api.deepseek.com/v1
+  temperature: 0.3
+  top_p: 0.9
+  frequency_penalty: 0.1
+
+terminal:
+  backend: local
+  cwd: "."
+  timeout: 180
+
+compression:
+  enabled: true
+  threshold: 0.40
+  target_ratio: 0.15
+  protect_last_n: 10
+  protect_first_n: 2
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+  nudge_interval: 15
+  flush_min_turns: 8
+  semantic_search: false
+
+agent:
+  max_turns: 60
+  verbose: false
+  reasoning_effort: medium
+
+platform_toolsets:
+  cli: [hermes-cli]
+  telegram: [hermes-telegram]
+  slack: [hermes-slack]
+  whatsapp: [hermes-whatsapp]
+  webhook: [hermes-webhook]
+
+platforms:
+  webhook:
+    extra:
+      secret: ${WEBHOOK_SECRET}
+      routes:
+        grafana-alerts:
+          events: ["alert"]
+          secret: ${WEBHOOK_SECRET}
+          prompt: "Grafana Alert: {alert_name} | {message} | {severity} | {status}"
+          deliver: telegram
+          deliver_extra:
+            chat_id: "${TELEGRAM_ALERT_CHAT_ID}"
+
+# MCP disabled for fast gateway boot — re-enable via config.yaml after image pre-bakes packages
+mcp_servers: {}

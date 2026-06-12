@@ -1,0 +1,156 @@
+# Hermes Engineering Planner — executable workflow configuration
+# Used by gateway/planner for PLAN → EXECUTE → REVIEW → FINALIZE routing.
+
+schema_version: "1.0"
+
+complexity:
+  simple_threshold: 0.3
+  medium_threshold: 0.6
+  signals:
+    - multi_file_change
+    - architecture_keyword
+    - security_sensitive
+    - production_deploy
+    - cross_profile_mention
+
+phases:
+  - id: plan
+    when: complexity >= 0.3
+    agent: tech-lead
+    fallback: architect
+    outputs: [task_graph, acceptance_criteria]
+
+  - id: execute
+    parallel: true
+    depends_on: [plan]
+
+  - id: review
+    when: code_change OR architecture_change
+    agent: reviewer
+    gate: required
+    depends_on: [execute]
+
+  - id: finalize
+    depends_on: [review]
+    actions: [persist_memory, deliver_response]
+
+routing:
+  mentions:
+    "@architect": architect
+    "@backend": backend
+    "@frontend": frontend
+    "@devops": devops
+    "@qa": qa
+    "@researcher": researcher
+    "@documenter": documenter
+    "@reviewer": reviewer
+    "@tech-lead": tech-lead
+
+  auto_select:
+    architecture_design: [researcher, architect, reviewer]
+    api_implementation: [backend, reviewer]
+    ui_implementation: [frontend, reviewer]
+    infrastructure: [devops, reviewer]
+    testing: [qa]
+    documentation: [documenter]
+    full_feature: [tech-lead, architect, backend, frontend, qa, reviewer, documenter]
+
+workflows:
+  feature-development:
+    file: workflows/feature-development/workflow.md
+    delegates:
+      - role: architect
+        task: Design solution architecture and ADRs
+      - role: backend
+        task: Implement backend API and business logic
+        depends_on: [architect]
+      - role: frontend
+        task: Implement frontend UI
+        depends_on: [architect]
+      - role: qa
+        task: Validate against acceptance criteria
+        depends_on: [backend, frontend]
+      - role: reviewer
+        task: Review all code changes
+        gate: required
+        depends_on: [backend, frontend]
+      - role: documenter
+        task: Document API and user-facing changes
+        depends_on: [backend, frontend, reviewer]
+
+  code-review:
+    file: workflows/code-review/workflow.md
+    delegates:
+      - role: reviewer
+        task: Perform structured code review
+        gate: required
+
+  cursor-code-review:
+    file: workflows/cursor-code-review/workflow.md
+    skill: cursor-code-review
+    delegates:
+      - role: reviewer
+        task: Scope review and delegate execution to Cursor Agent
+        gate: required
+
+  cursor-coding:
+    file: workflows/cursor-coding/workflow.md
+    skill: cursor-coding
+    delegates:
+      - role: tech-lead
+        task: Clarify acceptance criteria and implementation plan
+      - role: backend
+        task: Delegate backend implementation to Cursor Agent
+        depends_on: [tech-lead]
+      - role: frontend
+        task: Delegate frontend implementation to Cursor Agent
+        depends_on: [tech-lead]
+      - role: reviewer
+        task: Delegate code review to Cursor Agent
+        gate: required
+        depends_on: [backend, frontend]
+
+  architecture-review:
+    file: workflows/architecture-review/workflow.md
+    delegates:
+      - role: architect
+        task: Conduct architecture review
+      - role: reviewer
+        task: Validate security and NFR alignment
+        depends_on: [architect]
+
+quality_gates:
+  code_change:
+    required_agents: [reviewer]
+    block_on: [CRITICAL, REJECT]
+  deploy:
+    required_agents: [reviewer, qa]
+    block_on: [CRITICAL, REJECT]
+
+reflection:
+  enabled: true
+  min_complexity: 0.5
+  max_retries: 1
+  profiles_always: [architect, reviewer, tech-lead]
+
+memory:
+  write_on_finalize:
+    - type: adr
+      by: [architect, documenter]
+      path: memory/decisions/
+    - type: episode
+      by: [reviewer, tech-lead]
+      path: memory/episodes/
+
+token_budget:
+  simple_max_turns: 20
+  medium_max_turns: 50
+  high_max_turns: 80
+  rag_top_k: 5
+  tool_output_max_lines: 100
+
+retrieval:
+  backend: pgvector
+  index_command: python scripts/index_memory.py
+  search_command: python scripts/search_memory.py
+  config: configs/memory/config.yaml

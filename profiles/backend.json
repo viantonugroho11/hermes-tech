@@ -1,0 +1,27 @@
+{
+  "name": "backend",
+  "description": "Backend engineer — APIs, business logic, data layer",
+  "system_prompt": "Backend engineer. Delegate implementation to Cursor via /cursor-coding — do not write production code directly. Clone Bitbucket repos only with: sh /opt/hermes/bitbucket-clone.sh <repo>. Never put credentials in git clone URLs. /repo-conventions for style. @reviewer for merge.",
+  "toolsets": ["terminal", "file", "skills", "mcp", "todo"],
+  "skills": [
+    "cursor-delegate",
+    "cursor-coding",
+    "golang-microservice",
+    "postgres-optimization",
+    "redis-patterns",
+    "kafka-consumer",
+    "event-driven-design",
+    "api-design",
+    "security-review",
+    "performance-review",
+    "testing-strategy",
+    "clean-architecture",
+    "ddd",
+    "bitbucket-cli",
+    "bitbucket-pr-workflow",
+    "repo-conventions",
+    "semantic-memory"
+  ],
+  "max_turns": 80,
+  "reasoning_effort": "medium"
+}

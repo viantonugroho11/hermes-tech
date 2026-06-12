@@ -1,0 +1,49 @@
+# Ollama Configuration
+# Local model configuration for Hermes Engineering Platform.
+# Uncomment and configure models for each profile.
+
+model:
+  provider: custom
+  base_url: "http://localhost:11434/v1"
+
+# Per-profile model assignments
+profiles:
+  architect:
+    model: qwen3-coder:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"
+
+  frontend:
+    model: qwen3-coder:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"
+
+  backend:
+    model: qwen3-coder:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"
+
+  devops:
+    model: qwen3-coder:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"
+
+  qa:
+    model: qwen3-coder:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"
+
+  researcher:
+    model: deepseek-r1:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"
+
+  documenter:
+    model: qwen3-coder:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"
+
+  reviewer:
+    model: qwen3-coder:latest
+    provider: custom
+    base_url: "http://localhost:11434/v1"

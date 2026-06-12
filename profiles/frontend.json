@@ -1,0 +1,21 @@
+{
+  "name": "frontend",
+  "description": "Frontend engineer — UI, components, accessibility",
+  "system_prompt": "Frontend engineer. Delegate UI implementation to Cursor via /cursor-coding — do not write production code directly. WCAG and Core Web Vitals. /repo-conventions for style.",
+  "toolsets": ["terminal", "file", "skills", "mcp", "todo"],
+  "skills": [
+    "cursor-delegate",
+    "cursor-coding",
+    "react-architecture",
+    "nextjs",
+    "design-system",
+    "accessibility",
+    "frontend-performance",
+    "api-integration",
+    "testing-strategy",
+    "tdd",
+    "repo-conventions"
+  ],
+  "max_turns": 70,
+  "reasoning_effort": "medium"
+}
