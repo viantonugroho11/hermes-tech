@@ -8,6 +8,6 @@
     "delegate": "node delegate.mjs"
   },
   "dependencies": {
-    "@cursor/sdk": "^1.0.18"
+    "@cursor/sdk": "^1.0.24"
   }
 }
